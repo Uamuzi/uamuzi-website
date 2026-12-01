@@ -1,10 +1,19 @@
 import React from 'react'
 import Logo from "../images/FoundationLogo.png";
-import { Link } from 'gatsby';
+import { Link, useStaticQuery, graphql } from 'gatsby';
 import { animateScroll as scroll} from "react-scroll";
 
 
 function Footer() {
+    const { site } = useStaticQuery(graphql`
+        query {
+            site {
+                siteMetadata {
+                    ngoOrganizationId
+                }
+            }
+        }
+    `);
 
     const scrollToTop = () => {
         scroll.scrollToTop();
@@ -22,8 +31,8 @@ function Footer() {
                 <div className='d-flex footers mx-4 flex-wrap justify-content-around gap-5 w-100'>
                     <div className='footer-section'>
                         <p>Contact details</p>
-                        <a to='mailto:info@uamuzi.org' style={{display: 'flex', gap: '1rem'}}><box-icon color='#A0A09F' name='envelope'></box-icon>info@uamuzi.org</a>
-                        <a to='tel:+254112729843' style={{display: 'flex', gap: '1rem'}} className='py-2'><box-icon color='#A0A09F' name='phone-call' ></box-icon> +254112729843</a>
+                        <a href='mailto:info@uamuzi.org' style={{display: 'flex', gap: '1rem'}}><box-icon color='#A0A09F' name='envelope'></box-icon>info@uamuzi.org</a>
+                        <a href='tel:+254112729843' style={{display: 'flex', gap: '1rem'}} className='py-2'><box-icon color='#A0A09F' name='phone-call' ></box-icon> +254112729843</a>
                         <Link to='/' style={{display: 'flex', gap: '1rem'}}><box-icon color='#A0A09F' type='solid' name='user-rectangle'></box-icon> 25167-00100 Nairobi, Kenya</Link>
                         
                         <Link to='/' style={{display: 'flex', gap: '1rem'}} className="py-2"><box-icon color='#A0A09F' name='briefcase'></box-icon> Monday - Friday 8am - 6pm</Link>
@@ -45,7 +54,7 @@ function Footer() {
                     </div>
                 </div>
             </div>
-            <h6>&copy; Copyright | All Rights Reserved | <span style={{color: '/8067AD'}} >Uamuzi Foundation</span></h6>
+            <h6>&copy; Copyright | All Rights Reserved | <span style={{color: '/8067AD'}} >Uamuzi Foundation</span> | Organization NGO ID: {site.siteMetadata.ngoOrganizationId}</h6>
         </footer>
     )
 }
