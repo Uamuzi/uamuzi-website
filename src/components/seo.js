@@ -18,6 +18,7 @@ function Seo({ description, title, children, keywords = [] }) {
             description
             author
             siteUrl
+            ngoOrganizationId
           }
         }
       }
@@ -28,6 +29,26 @@ function Seo({ description, title, children, keywords = [] }) {
   const defaultTitle = site.siteMetadata?.title
   const siteUrl = site.siteMetadata?.siteUrl
   const canonical = siteUrl ? siteUrl : null
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    name: defaultTitle,
+    url: siteUrl,
+    email: "info@uamuzi.org",
+    telephone: "+254112729843",
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "NGO Organization ID",
+      value: site.siteMetadata.ngoOrganizationId,
+    },
+    sameAs: [
+      "https://www.facebook.com/profile.php?id=100090904118726",
+      "https://www.instagram.com/uamuziorg/",
+      "https://twitter.com/UamuziOrg",
+      "https://www.linkedin.com/company/uamuzi",
+    ],
+  }
 
   return (
     <>
@@ -50,6 +71,10 @@ function Seo({ description, title, children, keywords = [] }) {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={metaDescription} />
       
+      <script type="application/ld+json">
+        {JSON.stringify(organizationSchema)}
+      </script>
+
       {children}
     </>
   )
